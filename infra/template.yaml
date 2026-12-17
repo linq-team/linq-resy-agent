@@ -37,7 +37,7 @@ Parameters:
 
 Globals:
   Function:
-    Runtime: nodejs20.x
+    Runtime: nodejs22.x
     Architectures: [arm64]
     MemorySize: 256
     Layers:
@@ -45,6 +45,8 @@ Globals:
     Environment:
       Variables:
         NODE_ENV: production
+        # Opt in to post-quantum TLS; Lambda's Node 22 turns it off by default
+        OPENSSL_CONF: /dev/null
         DYNAMODB_TABLE: !Ref BookingsTable
         LINQ_API_TOKEN: !Ref LinqApiToken
         ANTHROPIC_API_KEY: !Ref AnthropicApiKey
@@ -74,7 +76,7 @@ Resources:
       Description: '@anthropic-ai/sdk npm package'
       ContentUri: ../dist/layer
       CompatibleRuntimes:
-        - nodejs20.x
+        - nodejs22.x
       CompatibleArchitectures:
         - arm64
         - x86_64
